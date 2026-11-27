@@ -1,0 +1,12 @@
+# Archivos auxiliares de LaTeX y Biber
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
