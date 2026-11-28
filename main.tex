@@ -50,19 +50,19 @@
 \section*{Análisis del caso}
 
 \subsection*{Descripción y escala}
-% Describir la infraestructura EDI y citar cifras de la fuente oficial.
+Spotify utiliza su infraestructura de entrega de eventos (EDI) para recopilar datos de reproducción, experimentos y rendimiento de aplicaciones. En 2021 informó que, antes del rediseño, alcanzaba picos cercanos a ocho millones de eventos por segundo y procesaba alrededor de 70 TB diarios. La migración abarcaba más de 600 tipos de eventos \cite{SantosStephenson2021}.
 
 \subsection*{Motivación y arquitectura anterior}
-% Explicar las limitaciones del diseño anterior y los motivos del rediseño.
+Los servicios guardaban registros localmente antes de enviarlos al receptor. Esta dependencia dificultaba el escalado automático y podía ocasionar pérdidas al retirar servidores. Además, la propagación de esquemas tardaba horas. Spotify reorganizó la EDI en dos planos: uno para definir esquemas y vincularlos con los SDK, y otro para recibir, transformar y distribuir eventos a consumidores mediante flujos o conjuntos de datos por lotes \cite{SantosStephenson2021}. El enfoque es EDA porque los productores generan eventos sin depender de la ejecución inmediata de los consumidores.
 
 \subsection*{Beneficios}
-% Identificar mejoras documentadas y distinguir resultados de objetivos.
+La nueva infraestructura permite modificar los procesos internos sin obligar a todos los productores y consumidores a cambiar simultáneamente. Google Dataflow sustituye los clústeres Hadoop de larga duración y permite ajustar los recursos a cada trabajo. Esto reduce la carga operativa, aunque Spotify no publica en este artículo un porcentaje de ahorro ni una medición comparativa de latencia \cite{SantosStephenson2021}. La comparación experimental de intermediarios de mensajes de Dyjach y Plechawska-Wójcik \cite{Dyjach2024} aporta un criterio para evaluar rendimiento, no una medición del sistema de Spotify.
 
 \subsection*{Desafíos y soluciones}
-% Analizar la migración, los reintentos y la deduplicación de eventos.
+La conectividad intermitente obliga a gestionar reenvíos y duplicados. La EDI utiliza identificadores de mensajes para detectar repeticiones durante varias semanas, sin garantizar entrega exactamente una vez para todos los eventos. Para mantener la compatibilidad durante la migración, un proceso transforma los registros antiguos al nuevo modelo \cite{SantosStephenson2021}. La gestión de esquemas y la trazabilidad también son problemas estudiados en arquitecturas de microservicios orientadas a eventos \cite{Laigner2026}.
 
 \subsection*{Aplicación al PFC}
-% Justificar qué elementos adoptar y cuáles no.
+% Completar la relación con el proyecto y justificar las decisiones en la siguiente etapa.
 
 \clearpage
 \section*{Evidencias de autoría}
