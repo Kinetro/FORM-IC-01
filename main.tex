@@ -62,19 +62,19 @@ La nueva infraestructura permite modificar los procesos internos sin obligar a t
 La conectividad intermitente obliga a gestionar reenvíos y duplicados. La EDI utiliza identificadores de mensajes para detectar repeticiones durante varias semanas, sin garantizar entrega exactamente una vez para todos los eventos. Para mantener la compatibilidad durante la migración, un proceso transforma los registros antiguos al nuevo modelo \cite{SantosStephenson2021}. La gestión de esquemas y la trazabilidad también son problemas estudiados en arquitecturas de microservicios orientadas a eventos \cite{Laigner2026}.
 
 \subsection*{Aplicación al PFC}
-% Completar la relación con el proyecto y justificar las decisiones en la siguiente etapa.
+En OndaPlay aplicaría EDA al registro de reproducciones y a la actualización del catálogo mediante eventos persistentes. Mantendría síncrona la validación de licencias, porque el reproductor necesita una respuesta antes de continuar. Usaría identificadores de evento y consumidores idempotentes para evitar efectos duplicados. NATS JetStream sería una opción para el prototipo; no replicaría toda la infraestructura de Spotify sin justificar su escala y coste.
 
 \clearpage
 \section*{Evidencias de autoría}
 
 \subsection*{Fuente principal anotada}
-% Incorporar la captura real de la fuente con anotaciones.
+\textbf{Pendiente de evidencia personal.} La captura debe proceder del artículo de Spotify Engineering \cite{SantosStephenson2021} y contener anotaciones propias sobre la escala, los planos de la EDI y la deduplicación. No se adjunta una captura simulada.
 
 \subsection*{Experiencia propia}
-% Describir la práctica con NATS y JetStream.
+Como antecedente, en la práctica TA-IND-01 configuré tres instancias locales de NATS JetStream en CachyOS, con un flujo de tres réplicas. Al detener el líder, los nodos restantes eligieron otro y permitieron almacenar un cuarto mensaje; tras reiniciar el servidor se conservaron los cuatro mensajes. El ensayo muestra tolerancia a la pérdida de un nodo mientras existe quórum, no rendimiento a escala de Spotify ni ausencia de duplicados. El informe y las evidencias originales están disponibles en \url{https://github.com/Kinetro/TA-IND-01-Unidad1}.
 
 \subsection*{Declaración de uso de inteligencia artificial}
-% Registrar el uso real de IA en la investigación y redacción.
+Se utilizó ChatGPT para localizar fuentes, preparar y revisar el borrador, organizar la estructura LaTeX y actualizar el repositorio mediante commits programados. La experiencia con NATS procede del trabajo previo del estudiante. Quedan pendientes la revisión personal del análisis, la comprobación directa de los DOI y las anotaciones propias de la fuente principal.
 
 \clearpage
 \nocite{SantosStephenson2021,Laigner2026,Dyjach2024}
