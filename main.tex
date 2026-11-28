@@ -4,6 +4,8 @@
 \usepackage[spanish]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{newtxtext}
+\usepackage[hidelinks]{hyperref}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{referencias.bib}
@@ -11,18 +13,38 @@
 \begin{document}
 
 \begin{titlepage}
-    \centering
-    {\Large Universidad Estatal Técnica de Quevedo\par}
-    \vspace{0.5cm}
-    {\large Carrera de Software\par}
-    {\large Sistemas Distribuidos\par}
-    \vfill
-    {\LARGE\bfseries Arquitectura orientada a eventos: infraestructura distribuida de Spotify\par}
-    \vspace{0.7cm}
-    {\large FORM-IC-01 -- Investigación individual\par}
-    \vfill
-    {\large Luis David Quintero Rico\par}
-    {\large Semana 5 -- Noviembre de 2026\par}
+  \centering
+  \vspace*{0.15cm}
+  \includegraphics[height=3.5cm]{imagenes/logo-uteq.jpg}\par
+  \vspace{0.65cm}
+  {\Large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE\\QUEVEDO\par}
+  \vspace{0.5cm}
+  {\large\bfseries Facultad de Ciencias de la Computación\par}
+  {\large Carrera de Software\par}
+  \vspace{0.72cm}
+  {\normalsize\bfseries Asignatura\par}
+  {\normalsize Aplicaciones Distribuidas\par}
+  \vspace{0.44cm}
+  {\normalsize\bfseries Actividad\par}
+  {\normalsize FORM-IC-01 -- Investigación individual\\Arquitecturas distribuidas en la industria\par}
+  \vspace{0.24cm}
+  {\small\itshape Arquitectura orientada a eventos (EDA): caso Spotify\par}
+  \vspace{0.48cm}
+  {\normalsize\bfseries Docente\par}
+  {\normalsize Ing. Gleiston Cicerón Guerrero Ulloa\par}
+  \vspace{0.38cm}
+  {\normalsize\bfseries Estudiante\par}
+  {\normalsize Quintero Rico Luis David\par}
+  \vspace{0.38cm}
+  {\normalsize\bfseries Curso\par}
+  {\normalsize Séptimo nivel, paralelo B\par}
+  \vspace{0.38cm}
+  {\normalsize\bfseries Repositorio\par}
+  {\footnotesize\url{https://github.com/Kinetro/FORM-IC-01}\par}
+  \vfill
+  {\normalsize\bfseries Año lectivo 2026--2027\par}
+  {\normalsize Quevedo -- Los Ríos -- Ecuador\par}
+  {\normalsize 29 de noviembre de 2026\par}
 \end{titlepage}
 
 \section*{Análisis del caso}
@@ -55,7 +77,7 @@
 % Registrar el uso real de IA en la investigación y redacción.
 
 \clearpage
-\nocite{SantosStephenson2021}
+\nocite{SantosStephenson2021,Laigner2026,Dyjach2024}
 \printbibliography[title={Referencias}]
 
 \end{document}
